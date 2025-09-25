@@ -1,0 +1,27 @@
+name: Ubuntu-SSH
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ssh-access:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cài sshx
+        run: |
+          curl -sSf https://sshx.io/get | sh
+
+      - name: Tạo user Alzinee
+        run: |
+          sudo useradd -m -s /bin/bash Alzinee
+          echo "Alzinee:205213" | sudo chpasswd
+          sudo usermod -aG sudo Alzinee
+          echo "User Alzinee đã được tạo với mật khẩu 205213"
+
+      - name: Mở SSH qua sshx
+        run: |
+          echo "=== SSH INFO ==="
+          echo "Username: Alzinee"
+          echo "Password: 205213"
+          echo "================"
+          sshx -o "ServerAliveInterval=60" bash
