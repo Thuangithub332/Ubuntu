@@ -24,4 +24,4 @@ jobs:
           echo "Username: Alzinee"
           echo "Password: 205213"
           echo "================"
-          sshx -o "ServerAliveInterval=60" bash
+          sudo sshx
